@@ -1,0 +1,94 @@
+.cursor-outer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--neon-green);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transition: width 0.3s ease, height 0.3s ease, background 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
+  will-change: transform;
+}
+
+.cursor-outer.hovering {
+  width: 60px;
+  height: 60px;
+}
+
+.cursor-inner {
+  position: fixed;
+  top: -4px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  will-change: transform;
+}
+
+.cursor-emoji {
+  position: fixed;
+  top: -12px;
+  left: -12px;
+  font-size: 24px;
+  pointer-events: none;
+  z-index: 99999;
+  will-change: transform;
+  animation: blink 3s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 90%, 100% { opacity: 1; }
+  95% { opacity: 0.2; }
+}
+
+.cursor-ripple {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--neon-green);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+}
+
+/* ===== Chapter Effects ===== */
+
+/* Glitch — uses filter-based effect, NOT transform (so it doesn't override JS positioning) */
+.cursor-effect-glitch .cursor-outer-ring {
+  animation: cursorGlitchFilter 0.15s infinite;
+}
+
+@keyframes cursorGlitchFilter {
+  0%, 100% { filter: none; opacity: 1; }
+  20% { filter: hue-rotate(90deg) brightness(1.5); opacity: 0.8; }
+  40% { filter: hue-rotate(-60deg); opacity: 1; }
+  60% { filter: blur(1px) brightness(1.3); opacity: 0.7; }
+  80% { filter: hue-rotate(45deg) contrast(1.5); opacity: 0.9; }
+}
+
+/* Shake — uses margin offsets, not transform */
+.cursor-effect-shake .cursor-outer-ring {
+  animation: cursorShake 0.08s infinite;
+}
+
+@keyframes cursorShake {
+  0%, 100% { margin-left: 0; margin-top: 0; }
+  25% { margin-left: -3px; margin-top: 1px; }
+  50% { margin-left: 2px; margin-top: -2px; }
+  75% { margin-left: -1px; margin-top: 2px; }
+}
+
+/* Fade */
+.cursor-effect-fade .cursor-outer-ring {
+  animation: cursorFade 3s ease-in-out infinite;
+}
+
+@keyframes cursorFade {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
